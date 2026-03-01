@@ -73,6 +73,21 @@ class MyCatalog extends StatelessWidget {
   }
 }
 
+class AddButton extends StatelessWidget {
+  final String item;
+  const AddButton({super.key, required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    final isInCart = context.select<CartModel, bool>((cart) => cart.items.contains(item));
+
+    return TextButton(
+      onPressed: isInCart ? null : () {context.read<CartModel>().addItem(item);},
+      child: isInCart ? const Icon(Icons.check, color: Colors.green,) : const Text('Tambah'),
+    );
+  }
+}
+
 class MyCart {
   const MyCart();
 }
