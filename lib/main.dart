@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(
@@ -64,7 +65,7 @@ class MyCatalog extends StatelessWidget {
         itemCount: products.length,
         itemBuilder: (context, index) {
           return ListTile(
-            title : Text(products[index]),
+            title: Text(products[index]),
             trailing: AddButton(item: products[index]),
           );
         },
@@ -79,11 +80,19 @@ class AddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isInCart = context.select<CartModel, bool>((cart) => cart.items.contains(item));
+    final isInCart = context.select<CartModel, bool>(
+      (cart) => cart.items.contains(item),
+    );
 
     return TextButton(
-      onPressed: isInCart ? null : () {context.read<CartModel>().addItem(item);},
-      child: isInCart ? const Icon(Icons.check, color: Colors.green,) : const Text('Tambah'),
+      onPressed: isInCart
+          ? null
+          : () {
+              context.read<CartModel>().addItem(item);
+            },
+      child: isInCart
+          ? const Icon(Icons.check, color: Colors.green)
+          : const Text('Tambah'),
     );
   }
 }
@@ -102,20 +111,27 @@ class MyCart extends StatelessWidget {
           Expanded(
             child: ListView.builder(
               itemCount: cart.items.length,
-              itemBuilder: (context, index) => ListTile(leading: const Icon(Icons.fastfood), title: Text(cart.items[index]),
+              itemBuilder: (context, index) => ListTile(
+                leading: const Icon(Icons.fastfood),
+                title: Text(cart.items[index]),
+              ),
             ),
           ),
           const Divider(),
           Padding(
             padding: const EdgeInsets.all(16),
             child: ElevatedButton(
-              onPressed: => cart.removeAll(),
+              onPressed: () => cart
+                  .removeAllItems(), // 2. Perbaikan syntax onPressed dan nama method
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-              child: const Text('Hapus Semua', style: TextStyle(color: Colors.white),),
+              child: const Text(
+                'Hapus Semua',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
-          )
+          ),
         ],
       ),
-    )
+    ); // 4. Tambahan titik koma (;)
   }
 }
