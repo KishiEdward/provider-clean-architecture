@@ -14,18 +14,32 @@ class CartModel extends ChangeNotifier {
   // List untuk menyimpan item yang ada di keranjang
   final List<String> _items = [];
 
-  // Getter untuk mendapatkan daftar item di keranjang
   List<String> get items => _items;
 
-  // Method untuk menambahkan item ke keranjang
   void addItem(String itemName) {
     _items.add(itemName);
-    notifyListeners(); // Memberitahu widget yang mendengarkan bahwa ada perubahan
+    notifyListeners();
   }
 
-  // Method untuk menghapus item dari keranjang
-  void removeItem(String item) {
-    _items.remove(item);
-    notifyListeners(); // Memberitahu widget yang mendengarkan bahwa ada perubahan
+  void removeAllItems() {
+    _items.clear();
+    notifyListeners();
+  }
+}
+
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const MyCatalog(),
+        '/cart': (context) => const MyCart(),
+      },
+    );
   }
 }
