@@ -27,7 +27,6 @@ class CartModel extends ChangeNotifier {
   }
 }
 
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -42,4 +41,38 @@ class MyApp extends StatelessWidget {
       },
     );
   }
+}
+
+class MyCatalog extends StatelessWidget {
+  const MyCatalog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final products = ['Nasi goreng', 'Sate ayam', 'Kopi', 'Teh', 'Ayam goreng'];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Katalog makanan'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            onPressed: () => Navigator.pushNamed(context, '/cart'),
+          ),
+        ],
+      ),
+      body: ListView.builder(
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            title : Text(products[index]),
+            trailing: AddButton(item: products[index]),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class MyCart {
+  const MyCart();
 }
